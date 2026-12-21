@@ -1,0 +1,30 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.crt
+credentials.json
+secrets.*
+
+# Logs, dumps e artefatos de ferramentas
+*.log
+logs/
+captures/
+downloads/
+tmp/
+*.ipk
+*.manifest.json
+
+# Sistema/editor
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+
+# Artefatos de build
+dist/
+build/
