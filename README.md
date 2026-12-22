@@ -64,12 +64,12 @@ Capturas da instalação real na TV após sanitização visual e remoção compl
 
 ```mermaid
 flowchart LR
-  A["1. Preparar rede & UFW<br/>TCP 50000 (LAN)"] --> B["2. Conferir compatibilidade<br/>RootMy.TV"]
-  B --> C["3. Root & Homebrew<br/>ManifestBro"]
-  C --> D["4. Validar Telnet Root<br/>Porta 23 · uid=0"]
-  D --> E["5. Deploy Glasshouse<br/>Porta 8080 (LAN)"]
-  E --> F["6. Home Chooser & Wallpaper<br/>Reversível para LG Home"]
-  F --> G["7. Validação pós-reboot<br/>./scripts/verify-tv.sh"]
+  A["Etapa 1 · Rede & UFW<br/>TCP 50000 (LAN)"] --> B["Etapa 2 · Compatibilidade<br/>RootMy.TV"]
+  B --> C["Etapa 3 · Root & Homebrew<br/>ManifestBro"]
+  C --> D["Etapa 4 · Telnet Root<br/>Porta 23 · uid=0"]
+  D --> E["Etapa 5 · Deploy Glasshouse<br/>Porta 8080 (LAN)"]
+  E --> F["Etapa 6 · Home Chooser<br/>Wallpaper & Reversão"]
+  F --> G["Etapa 7 · Pós-reboot<br/>./scripts/verify-tv.sh"]
 ```
 
 ## Estrutura do repositório
