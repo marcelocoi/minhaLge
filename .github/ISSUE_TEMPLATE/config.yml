@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Política de Segurança
+    url: https://github.com/marcelocoi/minhaLge/blob/main/SECURITY.md
+    about: Consulte as recomendações de segurança e privacidade antes de relatar vulnerabilidades.
+  - name: RootMy.TV (Compatibilidade Oficial)
+    url: https://rootmy.tv/
+    about: Verifique a compatibilidade oficial do modelo e firmware da sua TV LG webOS.

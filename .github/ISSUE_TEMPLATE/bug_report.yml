@@ -1,0 +1,45 @@
+name: Relato de problema
+description: Reporte um erro nos scripts, na documentação ou em alguma etapa do guia.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Privacidade primeiro:** nunca inclua IPs reais, MAC addresses, OTA IDs, tokens, senhas, QR codes ou logs crus da sua TV. Use placeholders (`IP_DA_TV`, `IP_DO_COMPUTADOR`).
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do problema
+      description: Explique de forma clara o que aconteceu e o que era esperado.
+      placeholder: Ao executar ./scripts/verify-tv.sh...
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Ambiente (SO do computador e versão do webOS)
+      placeholder: Ex.: Ubuntu 24.04 / LG webOS 23 (sem OTA ID ou serial)
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Defini `TV_IP` no terminal
+        2. Executei...
+        3. Erro observado (sanitizado)...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Verificação de privacidade
+      options:
+        - label: Confirmo que removi todos os IPs reais, tokens, OTA IDs, chaves e logs crus.
+          required: true

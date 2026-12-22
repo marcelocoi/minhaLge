@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="minhaLge — Guia sanitizado para root, Homebrew e personalização em LG webOS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071324"/>
+      <stop offset="0.55" stop-color="#0f2b46"/>
+      <stop offset="1" stop-color="#050b14"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="78%" cy="28%" r="55%">
+      <stop offset="0" stop-color="#31d7ff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#31d7ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="15%" cy="88%" r="48%">
+      <stop offset="0" stop-color="#1e90ff" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#1e90ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#31d7ff"/>
+      <stop offset="1" stop-color="#5cf2c7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="360" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="16" fill="url(#glowA)"/>
+  <rect width="1280" height="360" rx="16" fill="url(#glowB)"/>
+
+  <!-- Subtle wave silhouette -->
+  <path d="M0 295 C300 245 540 335 830 278 S1120 220 1280 255 L1280 360 L0 360 Z" fill="#02070e" opacity="0.55"/>
+
+  <!-- Right TV/terminal card -->
+  <g transform="translate(868, 70)">
+    <rect x="0" y="0" width="336" height="192" rx="14" fill="#071728" stroke="#31d7ff" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="14" y="14" width="308" height="164" rx="8" fill="#040d18"/>
+    <circle cx="32" cy="32" r="4.5" fill="#ff5f56"/>
+    <circle cx="48" cy="32" r="4.5" fill="#ffbd2e"/>
+    <circle cx="64" cy="32" r="4.5" fill="#27c93f"/>
+    <text x="30" y="68" fill="#31d7ff" font-family="monospace" font-size="14" font-weight="700">$ ./scripts/verify-tv.sh</text>
+    <text x="30" y="95" fill="#b4d9ea" font-family="monospace" font-size="13">ping: OK</text>
+    <text x="30" y="118" fill="#5cf2c7" font-family="monospace" font-size="13">uid=0(root) · HBC_PRESENT</text>
+    <text x="30" y="141" fill="#5cf2c7" font-family="monospace" font-size="13">Glasshouse · HTTP 200</text>
+    <text x="30" y="164" fill="#7aa6be" font-family="monospace" font-size="12">LAN-only · Sanitized · Reversible</text>
+    <!-- TV stand -->
+    <rect x="144" y="192" width="48" height="14" rx="2" fill="#183854"/>
+    <rect x="104" y="206" width="128" height="8" rx="4" fill="#245276"/>
+  </g>
+
+  <!-- Main Title & Copy -->
+  <text x="72" y="88" fill="#31d7ff" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">LG WEBOS · HOMEBREW · GLASSHOUSE</text>
+  <text x="70" y="162" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700">minhaLge</text>
+  <rect x="72" y="182" width="148" height="5" rx="2.5" fill="#31d7ff"/>
+  <text x="72" y="226" fill="#d3edf8" font-family="Arial, Helvetica, sans-serif" font-size="21">Guia comunitário reproduzível e sanitizado para root,</text>
+  <text x="72" y="256" fill="#d3edf8" font-family="Arial, Helvetica, sans-serif" font-size="21">Homebrew Channel, Glasshouse e personalização reversível.</text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(72, 286)" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">
+    <rect x="0" y="0" width="128" height="32" rx="16" fill="#0d2a42" stroke="#31d7ff" stroke-opacity="0.5"/>
+    <text x="64" y="21" text-anchor="middle" fill="#a8e8ff">ManifestBro</text>
+
+    <rect x="142" y="0" width="152" height="32" rx="16" fill="#0d2a42" stroke="#31d7ff" stroke-opacity="0.5"/>
+    <text x="218" y="21" text-anchor="middle" fill="#a8e8ff">Homebrew Root</text>
+
+    <rect x="308" y="0" width="144" height="32" rx="16" fill="#0d2a42" stroke="#5cf2c7" stroke-opacity="0.5"/>
+    <text x="380" y="21" text-anchor="middle" fill="#a9f9e1">100% Sanitizado</text>
+
+    <rect x="466" y="0" width="126" height="32" rx="16" fill="#0d2a42" stroke="#5cf2c7" stroke-opacity="0.5"/>
+    <text x="529" y="21" text-anchor="middle" fill="#a9f9e1">Reversível</text>
+  </g>
+</svg>

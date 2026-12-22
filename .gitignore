@@ -18,6 +18,11 @@ tmp/
 *.ipk
 *.manifest.json
 
+# Imagens brutas locais (podem conter metadados EXIF/GPS)
+imagem/
+*.HEIC
+*.heic
+
 # Sistema/editor
 .DS_Store
 .idea/

@@ -1,0 +1,45 @@
+name: Relato de compatibilidade
+description: Compartilhe sua experiência sanitizada após aplicar o guia em uma TV LG webOS.
+title: "[Compatibilidade]: "
+labels: ["compatibility", "documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ajude outros usuários documentando o que funcionou na sua TV — **sempre sem expor dados sensíveis ou identificadores únicos**.
+
+  - type: input
+    id: model_family
+    attributes:
+      label: Linha/geração da TV e versão do webOS
+      placeholder: Ex.: LG UHD 2023 (webOS 23) — evite número de série e OTA ID
+    validations:
+      required: true
+
+  - type: dropdown
+    id: root_method
+    attributes:
+      label: Método de root utilizado
+      options:
+        - ManifestBro
+        - Outro método indicado pelo RootMy.TV
+    validations:
+      required: true
+
+  - type: textarea
+    id: workarounds
+    attributes:
+      label: Contornos necessários e validação pós-reboot
+      description: Quais ajustes foram necessários (firewall, transporte telnet/SSH, caminhos temporários) e o que funcionou após reiniciar a TV?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: Validado após reinício real da TV.
+          required: true
+        - label: Confirmo que não há IPs reais, MAC addresses, OTA IDs, senhas ou tokens neste relato.
+          required: true

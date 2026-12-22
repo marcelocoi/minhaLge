@@ -1,0 +1,64 @@
+name: Quality & Privacy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate scripts, formatting, and sanitization
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check shell script syntax (bash -n)
+        run: bash -n scripts/*.sh
+
+      - name: Lint shell scripts (ShellCheck)
+        run: shellcheck scripts/*.sh
+
+      - name: Check executable permissions on scripts
+        run: |
+          for script in scripts/*.sh; do
+            if [ ! -x "$script" ]; then
+              echo "ERROR: $script is not executable"
+              exit 1
+            fi
+          done
+
+      - name: Check git whitespace hygiene
+        run: git diff --check $(git hash-object -t tree /dev/null) HEAD
+
+      - name: Verify no sensitive files are tracked
+        run: |
+          if git ls-files | grep -E '(^\.env($|\.))|\.(key|pem|p12|crt|log|ipk|heic|HEIC)$' | grep -v '^\.env\.example$'; then
+            echo "ERROR: Sensitive or raw file detected in git index"
+            exit 1
+          fi
+
+      - name: Scan for real private IPs, MAC addresses, and private keys
+        run: |
+          if git grep -nE 'BEGIN .* PRIVATE KEY|([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}|(192\.168|10\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[0-1]))\.[0-9]{1,3}\.[0-9]{1,3}' -- ':!.github/workflows/ci.yml'; then
+            echo "ERROR: Possible sensitive pattern detected"
+            exit 1
+          fi
+
+      - name: Verify committed images contain no GPS/EXIF location data
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libimage-exiftool-perl >/dev/null
+          if find assets -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | grep -q .; then
+            metadata=$(exiftool -GPSLatitude -GPSLongitude -GPSPosition -Make -Model assets/ 2>/dev/null | grep -E 'GPS|Make|Model' || true)
+            if [ -n "$metadata" ]; then
+              echo "ERROR: EXIF/GPS metadata found in assets:"
+              echo "$metadata"
+              exit 1
+            fi
+          fi

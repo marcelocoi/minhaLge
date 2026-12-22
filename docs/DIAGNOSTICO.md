@@ -1,20 +1,24 @@
 # Diagnóstico e histórico técnico
 
+Este documento registra as descobertas, causas raiz e evidências sanitizadas obtidas durante a execução real do procedimento descrito no [README.md](../README.md).
+
 ## Estado inicial
 
-A TV já tinha o Developer Mode instalado e estava autenticada. O computador e a TV estavam na mesma rede, mas o navegador da TV não conseguia buscar o manifesto hospedado localmente.
+A TV já possuía o **Developer Mode** instalado e autenticado. O computador e a TV compartilhavam a mesma rede local, porém o navegador da TV não conseguia alcançar o manifesto hospedado localmente no computador.
 
-## Descobertas
+## Resumo técnico das descobertas
 
-- A compatibilidade precisava ser conferida pelo OTA ID e firmware exibidos na própria TV.
-- O RootMy.TV indicou o ManifestBro para o firmware testado.
-- O SSH do Developer Mode não deveria ser tratado como permanente: o processo de root pode remover o Developer Mode.
-- O Homebrew Channel forneceu o acesso root persistente usado pelo Glasshouse.
-- A TV é LCD; recursos exclusivos de OLED foram deixados desativados.
+| Etapa | Observação | Decisão aplicada |
+| :--- | :--- | :--- |
+| Compatibilidade | Verificação exige OTA ID e versão de firmware exibidos na TV | Consulta no RootMy.TV indicou **ManifestBro** para o firmware testado |
+| Conectividade LAN | Navegador da TV expirava ao buscar manifesto na porta `50000` | Regra UFW liberando TCP `50000` restrita ao IP da TV |
+| Transporte pós-root | Developer Mode (e SSH associado) pode ser removido pelo root | Deploy do Glasshouse executado via `--telnet` (porta `23` do Homebrew) |
+| Área temporária | Caminho temporário do navegador era limpo entre etapas | Uso de `/media/internal/downloads` com limpeza ao final |
+| Tipo de painel | TV equipada com painel LCD | Recursos exclusivos de OLED mantidos desativados |
 
-## Evidências de conclusão
+## Evidências de validação pós-reinício
 
-Após o reinício, foram validados:
+Após reboot real da TV, todos os itens abaixo foram confirmados:
 
 ```text
 uid=0(root) gid=0(root)
@@ -25,24 +29,35 @@ Glasshouse possui hook persistente de boot
 Home Chooser possui aplicativo e serviço instalados
 ```
 
-## Problemas encontrados
+Capturas sanitizadas (sem metadados EXIF/GPS e com OTA ID ocultado):
 
-### Firewall local
+- [Evidência do root via ManifestBro](../assets/screenshots/manifestbro-root.jpg)
+- [Evidência do painel LG App Update Blocker](../assets/screenshots/update-blocker.jpg)
 
-O servidor HTTP temporário respondia no computador, mas o navegador da TV expirava. A regra UFW restrita ao IP da TV resolveu o problema. Essa é uma causa comum quando os dispositivos compartilham o roteador, mas há isolamento de cliente, firewall local ou rede Wi-Fi convidada.
+## Problemas encontrados e resolução
 
-### Troca de transporte
+### 1. Firewall local bloqueando a TV
 
-Quando a porta SSH de Developer Mode fechou, o telnet root do Homebrew continuou funcional. O deploy do Glasshouse foi executado com transporte telnet.
+- **Sintoma**: o servidor HTTP temporário respondia normalmente no computador, mas o navegador da TV expirava ao baixar o manifesto.
+- **Causa**: o firewall local (UFW) bloqueava conexões de entrada na porta TCP `50000`.
+- **Solução**: liberação específica da porta `50000/tcp` apenas para o endereço local da TV. Essa é uma causa recorrente quando ambos os dispositivos estão no mesmo roteador, mas há firewall local, isolamento de clientes (AP isolation) ou rede Wi-Fi de visitantes.
 
-### Caminhos temporários
+### 2. Troca de transporte (SSH → Telnet root)
 
-O instalador inicial apontava para arquivos no armazenamento temporário do navegador. A instalação foi repetida usando `/media/internal/downloads`, com limpeza posterior, para que todas as etapas enxergassem os mesmos arquivos.
+- **Sintoma**: após o root, a porta SSH do Developer Mode parou de responder.
+- **Causa**: o processo de instalação do Homebrew pode remover o aplicativo Developer Mode.
+- **Solução**: utilização do transporte `--telnet` do Homebrew Channel (porta `23` na LAN) para implantar o Glasshouse e instalar o Home Chooser.
+
+### 3. Caminhos temporários voláteis
+
+- **Sintoma**: o instalador inicial do Homebrew falhava antes de completar todas as etapas.
+- **Causa**: arquivos gravados na área temporária do navegador podiam ser removidos antes da etapa seguinte.
+- **Solução**: execução a partir de `/media/internal/downloads`, com remoção dos artefatos temporários ao concluir.
 
 ## Lições para novos relatos
 
-1. Registrar apenas resultados e versões; nunca publicar identificadores únicos.
-2. Testar a conectividade antes de alterar a TV.
-3. Manter a recuperação do Home nativo documentada.
-4. Verificar persistência depois de um reboot real.
-5. Não confundir “porta aberta na LAN” com “serviço seguro para a internet”.
+1. Registre apenas resultados, versões e contornos — nunca publique identificadores únicos, IPs reais ou metadados EXIF/GPS.
+2. Valide a conectividade bidirecional na LAN antes de alterar a TV.
+3. Mantenha o retorno ao **LG Home** sempre documentado e testado.
+4. Confirme a persistência somente após um reinício completo da TV.
+5. Nunca confunda "porta acessível na LAN" com "serviço seguro para exposição na internet".
