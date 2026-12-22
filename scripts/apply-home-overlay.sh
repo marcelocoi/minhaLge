@@ -4,6 +4,9 @@ set -euo pipefail
 : "${TV_IP:?Defina TV_IP com o endereço local da TV}"
 : "${HOME_GREETING:=Bem vindo a TV de Marcelocoi}"
 
+# Transmit the user-provided text as data, not as shell/Python source.
+HOME_GREETING_B64=$(printf '%s' "$HOME_GREETING" | base64 | tr -d '\n')
+
 ACTION="${1:-apply}"
 
 if [ "$ACTION" = "--revert" ]; then
@@ -30,19 +33,24 @@ ASSETS_DIR="/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets
 L10N_ORIG="/mnt/lg/wee/ui_l10n/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets/i18n"
 CUSTOM_DIR="/var/lib/webosbrew/custom"
 HOOK_PATH="/var/lib/webosbrew/init.d/10-home-pt"
+HOME_GREETING_B64="$HOME_GREETING_B64"
 
 [ -d /var/lib/webosbrew ] || { echo "ERRO: /var/lib/webosbrew nao encontrado"; exit 1; }
 mkdir -p "\$CUSTOM_DIR" /var/lib/webosbrew/init.d
 
-python3 - <<'PYEOF'
+HOME_GREETING_B64="$HOME_GREETING_B64" python3 - <<'PYEOF'
 import json
+import base64
+import os
+
+greeting = base64.b64decode(os.environ["HOME_GREETING_B64"]).decode("utf-8")
 for name, src in [
     ("tv-home-pt.json", "$L10N_ORIG/pt.json"),
     ("tv-home-pt_PT.json", "$L10N_ORIG/pt_PT.json"),
 ]:
     with open(src, "r", encoding="utf-8") as f:
         data = json.load(f)
-    data["Start a new experience with webOS."] = "$HOME_GREETING"
+    data["Start a new experience with webOS."] = greeting
     with open(f"$CUSTOM_DIR/{name}", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent="\t")
 PYEOF
@@ -54,7 +62,7 @@ L10N_ORIG="/mnt/lg/wee/ui_l10n/usr/palm/applications/com.webos.app.home/data/flu
 CUSTOM_DIR="/var/lib/webosbrew/custom"
 MERGED="/tmp/weboshome-merged"
 
-sleep 8
+sleep 75
 
 if mount | grep -q "\$ASSETS_DIR"; then
   umount "\$ASSETS_DIR" || true
