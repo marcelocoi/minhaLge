@@ -38,20 +38,23 @@ HOME_GREETING_B64="$HOME_GREETING_B64"
 [ -d /var/lib/webosbrew ] || { echo "ERRO: /var/lib/webosbrew nao encontrado"; exit 1; }
 mkdir -p "\$CUSTOM_DIR" /var/lib/webosbrew/init.d
 
+L10N_ORIG="\$L10N_ORIG" CUSTOM_DIR="\$CUSTOM_DIR" \
 HOME_GREETING_B64="$HOME_GREETING_B64" python3 - <<'PYEOF'
 import json
 import base64
 import os
 
 greeting = base64.b64decode(os.environ["HOME_GREETING_B64"]).decode("utf-8")
+l10n_orig = os.environ["L10N_ORIG"]
+custom_dir = os.environ["CUSTOM_DIR"]
 for name, src in [
-    ("tv-home-pt.json", "$L10N_ORIG/pt.json"),
-    ("tv-home-pt_PT.json", "$L10N_ORIG/pt_PT.json"),
+    ("tv-home-pt.json", os.path.join(l10n_orig, "pt.json")),
+    ("tv-home-pt_PT.json", os.path.join(l10n_orig, "pt_PT.json")),
 ]:
     with open(src, "r", encoding="utf-8") as f:
         data = json.load(f)
     data["Start a new experience with webOS."] = greeting
-    with open(f"$CUSTOM_DIR/{name}", "w", encoding="utf-8") as f:
+    with open(os.path.join(custom_dir, name), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent="\t")
 PYEOF
 
