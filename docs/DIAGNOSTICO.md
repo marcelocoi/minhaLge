@@ -1,5 +1,10 @@
 # Diagnóstico e histórico técnico
 
+<p>
+  <strong>🇧🇷 Português</strong> •
+  <a href="DIAGNOSTICO.en.md">🇺🇸 English</a>
+</p>
+
 Este documento registra as descobertas, causas raiz e evidências sanitizadas obtidas durante a execução real do procedimento descrito no [README.md](../README.md).
 
 ## Estado inicial
@@ -15,6 +20,7 @@ A TV já possuía o **Developer Mode** instalado e autenticado. O computador e a
 | Transporte pós-root | Developer Mode (e SSH associado) pode ser removido pelo root | Deploy do Glasshouse executado via `--telnet` (porta `23` do Homebrew) |
 | Área temporária | Caminho temporário do navegador era limpo entre etapas | Uso de `/media/internal/downloads` com limpeza ao final |
 | Tipo de painel | TV equipada com painel LCD | Recursos exclusivos de OLED mantidos desativados |
+| Home Flutter (webOS 10.3.2) | `i18n` é symlink para `/mnt/lg/wee/ui_l10n/.../i18n` | Overlay completo de `assets` em `/tmp/weboshome-merged` via `/var/lib/webosbrew/init.d/10-home-pt` |
 
 ## Evidências de validação pós-reinício
 
@@ -33,6 +39,8 @@ Capturas sanitizadas (sem metadados EXIF/GPS e com OTA ID ocultado):
 
 - [Evidência do root via ManifestBro](../assets/screenshots/manifestbro-root.jpg)
 - [Evidência do painel LG App Update Blocker](../assets/screenshots/update-blocker.jpg)
+- [Evidência do texto personalizado no Home Flutter](../assets/screenshots/novo-texto-home.jpg)
+- [Evidência do screensaver personalizado](../assets/screenshots/screensaver-custom.jpg)
 
 ## Problemas encontrados e resolução
 

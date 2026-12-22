@@ -15,6 +15,11 @@
 </p>
 
 <p>
+  <strong>🇧🇷 Português</strong> •
+  <a href="README.en.md">🇺🇸 English</a>
+</p>
+
+<p>
   <a href="#evidências-reais">Evidências</a> •
   <a href="#fluxo-técnico">Fluxo Técnico</a> •
   <a href="#ferramentas-e-referências">Ferramentas</a> •
@@ -51,6 +56,11 @@ Capturas da instalação real na TV após sanitização visual e remoção compl
 | :---: | :---: |
 | ![Execução do ManifestBro obtendo acesso root na TV LG webOS](assets/screenshots/manifestbro-root.jpg) | ![Interface LG App Update Blocker com 26 domínios de atualização bloqueados](assets/screenshots/update-blocker.jpg) |
 | *Instalação do Homebrew Channel usando `/media/internal/downloads` com confirmação `We are ROOT!`.* | *Bloqueio de domínios de atualização e gestão local pós-root sem exposição à internet.* |
+
+| Home Flutter com texto personalizado (`com.webos.app.home`) | Screensaver personalizado |
+| :---: | :---: |
+| ![Tela inicial oficial da LG com texto personalizado](assets/screenshots/novo-texto-home.jpg) | ![Screensaver diferente aplicado após o root](assets/screenshots/screensaver-custom.jpg) |
+| *Overlay persistente de `i18n` mantendo a interface oficial da LG.* | *Personalização visual complementar com screensaver.* |
 
 <details>
 <summary>Visualizar wallpaper editável incluído no repositório (<code>assets/marcelocoi-home.svg</code>)</summary>
@@ -109,6 +119,8 @@ minhaLge/
 | **Glasshouse** | Painel local, launcher, wallpapers e administração | [rorygallagher2024/glasshouse](https://github.com/rorygallagher2024/glasshouse) |
 | **Home Chooser** | Seleção reversível do aplicativo aberto pelo botão Home | [webosbrew/home-chooser](https://github.com/webosbrew/home-chooser) |
 | **webOS Dev Manager** | Alternativa gráfica para instalar pacotes `.ipk` | [webosbrew/dev-manager](https://github.com/webosbrew/dev-manager) |
+| **webos10-homescreen-customization** | Referência de personalização do Home no webOS 10 | [mareklarek/webos10-homescreen-customization](https://github.com/mareklarek/webos10-homescreen-customization) |
+| **Glasshouse Implementation** | Notas de arquitetura e implementação | [rorygallagher2024.github.io/glasshouse](https://rorygallagher2024.github.io/glasshouse/IMPLEMENTATION/) |
 
 ## Pré-requisitos
 
@@ -228,9 +240,43 @@ curl --fail -X POST -H 'Content-Type: application/json' \
 
 Ative o Glasshouse Home pelo painel. Para associar o botão **Home** a esse launcher, abra o **Home Chooser** na TV e selecione `Glasshouse Home`. Essa confirmação pela interface mantém o retorno ao Home nativo da LG simples e seguro.
 
+### 8. Overlay persistente do Home Flutter original (sem trocar o launcher)
+
+Em TVs com **webOS 10.3.2**, o aplicativo Home oficial (`com.webos.app.home`) é um app Flutter cujos assets ficam em `/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets/`. A subpasta `i18n` é um symlink para `/mnt/lg/wee/ui_l10n/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets/i18n`.
+
+Para personalizar textos da interface oficial da LG mantendo o root e **sem instalar launcher alternativo, Glasshouse Home ou Home Chooser**:
+
+1. Confirme `id` (`uid=0(root)`) e a presença de `/var/lib/webosbrew`.
+2. Salve as traduções modificadas (`"Start a new experience with webOS.": "Bem vindo a TV de Marcelocoi"`) em área persistente:
+   - `/var/lib/webosbrew/custom/tv-home-pt.json`
+   - `/var/lib/webosbrew/custom/tv-home-pt_PT.json`
+3. Registre o hook executável em `/var/lib/webosbrew/init.d/10-home-pt` (**sem extensão `.sh`**, pois o `run-parts` do Homebrew pode ignorar arquivos com ponto).
+4. O script aguarda o boot, desmonta overlays anteriores se existirem, copia os assets para `/tmp/weboshome-merged` com `cp -R --no-dereference`, remove o symlink `i18n`, cria um diretório `i18n` real com todos os JSONs originais, sobrescreve `pt.json` e `pt_PT.json`, executa `mount --bind /tmp/weboshome-merged "$ASSETS_DIR"`, encerra `com.webos.app.home` e o relança via Luna bus.
+
+Você pode aplicar automaticamente com o script sanitizado:
+
+```bash
+TV_IP="$TV_IP" ./scripts/apply-home-overlay.sh
+```
+
+Validação pós-reinício:
+
+```bash
+id
+mount | grep '/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets'
+grep -i -m1 'Start a new experience' \
+  /usr/palm/applications/com.webos.app.home/data/flutter_assets/assets/i18n/pt.json
+grep -i -m1 'Start a new experience' \
+  /usr/palm/applications/com.webos.app.home/data/flutter_assets/assets/i18n/pt_PT.json
+```
+
 ## Contornos usados e por que funcionaram
 
 Veja o relato técnico completo em [docs/DIAGNOSTICO.md](docs/DIAGNOSTICO.md).
+
+### Troubleshooting: por que montar arquivos individuais não funciona quando `i18n` é symlink
+
+Montar apenas `pt.json` ou `pt_PT.json` diretamente não é confiável porque `i18n` é um symlink para a partição de idiomas (`/mnt/lg/wee/ui_l10n/.../i18n`) e o Flutter continua resolvendo o symlink original. A solução funcional é criar um overlay completo da pasta `assets` em `/tmp/weboshome-merged`, substituir o symlink `i18n` por um diretório real contendo todos os idiomas originais, sobrescrever apenas `pt.json` e `pt_PT.json`, aplicar `mount --bind` na pasta `assets` e reiniciar o processo `com.webos.app.home` para recarregar os assets. Como a montagem é volátil, o hook `/var/lib/webosbrew/init.d/10-home-pt` reaplica o overlay a cada boot sem alterar a partição somente leitura da LG.
 
 ### A TV não alcançava o servidor local
 
@@ -268,6 +314,7 @@ O instalador foi ajustado para usar `/media/internal/downloads` como área de tr
 | [`scripts/serve-manifestbro.sh`](scripts/serve-manifestbro.sh) | `MANIFESTBRO_DIR`, `LOCAL_PORT` (`50000`) | Hospeda o `webroot` do ManifestBro localmente via Python HTTP server | Não |
 | [`scripts/install-home-chooser.sh`](scripts/install-home-chooser.sh) | `TV_IP`, `HC_VERSION` (`0.3.0`) | Baixa a release oficial do Home Chooser em `/media/internal/downloads`, instala via `luna-send` e limpa o `.ipk` | Sim |
 | [`scripts/verify-tv.sh`](scripts/verify-tv.sh) | `TV_IP` | Valida conectividade (`ping`), acesso root/Homebrew (`nc :23`) e resposta HTTP do Glasshouse (`:8080`) | Não |
+| [`scripts/apply-home-overlay.sh`](scripts/apply-home-overlay.sh) | `TV_IP`, `HOME_GREETING` | Aplica (ou reverte com `--revert`) o overlay persistente de `i18n` no Home Flutter oficial | Sim |
 
 ## Verificação pós-instalação
 
@@ -302,6 +349,7 @@ printf 'id\n[ -f /var/lib/tvweb/tvweb.js ] && echo GLASSHOUSE_PRESENT\n[ -f /var
 3. Remova o wallpaper próprio diretamente pelo painel.
 4. Para remover o Glasshouse, siga o procedimento oficial de desinstalação da documentação do projeto — não apague arquivos de serviço manualmente.
 5. Para remover o Home Chooser, desinstale-o pelo Homebrew Channel ou pelo gerenciador de aplicativos.
+6. Para reverter o overlay do Home Flutter oficial, remova o hook `/var/lib/webosbrew/init.d/10-home-pt`, desmonte o overlay e reinicie `com.webos.app.home` (ou execute `TV_IP="$TV_IP" ./scripts/apply-home-overlay.sh --revert`).
 
 ## Privacidade e segurança
 

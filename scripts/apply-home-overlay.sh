@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${TV_IP:?Defina TV_IP com o endereço local da TV}"
+: "${HOME_GREETING:=Bem vindo a TV de Marcelocoi}"
+
+ACTION="${1:-apply}"
+
+if [ "$ACTION" = "--revert" ]; then
+  remote_revert=$(cat <<'EOF'
+ASSETS_DIR="/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets"
+rm -f /var/lib/webosbrew/init.d/10-home-pt
+if mount | grep -q "$ASSETS_DIR"; then
+  umount "$ASSETS_DIR" || true
+fi
+rm -rf /tmp/weboshome-merged
+pkill -f "com.webos.app.home" || true
+sleep 2
+luna-send -n 1 luna://com.webos.applicationManager/launch '{"id":"com.webos.app.home"}' >/dev/null 2>&1 || true
+EOF
+)
+  printf '%s\n' "$remote_revert" | timeout 30 nc "$TV_IP" 23
+  echo "Overlay removido e Home original reiniciado."
+  exit 0
+fi
+
+remote_apply=$(cat <<EOF
+set -e
+ASSETS_DIR="/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets"
+L10N_ORIG="/mnt/lg/wee/ui_l10n/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets/i18n"
+CUSTOM_DIR="/var/lib/webosbrew/custom"
+HOOK_PATH="/var/lib/webosbrew/init.d/10-home-pt"
+
+[ -d /var/lib/webosbrew ] || { echo "ERRO: /var/lib/webosbrew nao encontrado"; exit 1; }
+mkdir -p "\$CUSTOM_DIR" /var/lib/webosbrew/init.d
+
+python3 - <<'PYEOF'
+import json
+for name, src in [
+    ("tv-home-pt.json", "$L10N_ORIG/pt.json"),
+    ("tv-home-pt_PT.json", "$L10N_ORIG/pt_PT.json"),
+]:
+    with open(src, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    data["Start a new experience with webOS."] = "$HOME_GREETING"
+    with open(f"$CUSTOM_DIR/{name}", "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent="\t")
+PYEOF
+
+cat <<'HOOKEOF' > "\$HOOK_PATH"
+#!/bin/sh
+ASSETS_DIR="/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets"
+L10N_ORIG="/mnt/lg/wee/ui_l10n/usr/palm/applications/com.webos.app.home/data/flutter_assets/assets/i18n"
+CUSTOM_DIR="/var/lib/webosbrew/custom"
+MERGED="/tmp/weboshome-merged"
+
+sleep 8
+
+if mount | grep -q "\$ASSETS_DIR"; then
+  umount "\$ASSETS_DIR" || true
+fi
+
+rm -rf "\$MERGED"
+cp -R --no-dereference "\$ASSETS_DIR" "\$MERGED"
+rm -f "\$MERGED/i18n"
+mkdir -p "\$MERGED/i18n"
+cp -R "\$L10N_ORIG/"* "\$MERGED/i18n/"
+cp "\$CUSTOM_DIR/tv-home-pt.json" "\$MERGED/i18n/pt.json"
+cp "\$CUSTOM_DIR/tv-home-pt_PT.json" "\$MERGED/i18n/pt_PT.json"
+
+mount --bind "\$MERGED" "\$ASSETS_DIR"
+
+pkill -f "com.webos.app.home" || true
+sleep 2
+luna-send -n 1 luna://com.webos.applicationManager/launch '{"id":"com.webos.app.home"}' >/dev/null 2>&1 || true
+HOOKEOF
+
+chmod +x "\$HOOK_PATH"
+"\$HOOK_PATH"
+EOF
+)
+
+printf '%s\n' "$remote_apply" | timeout 45 nc "$TV_IP" 23
+echo "Overlay persistente aplicado em /var/lib/webosbrew/init.d/10-home-pt."
