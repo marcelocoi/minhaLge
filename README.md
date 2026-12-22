@@ -23,6 +23,7 @@
   <a href="#evidências-reais">Evidências</a> •
   <a href="#fluxo-técnico">Fluxo Técnico</a> •
   <a href="#ferramentas-e-referências">Ferramentas</a> •
+  <a href="#instalação-independente-do-amazoff">AmazOff</a> •
   <a href="#procedimento-reproduzível">Procedimento</a> •
   <a href="#contornos-usados-e-por-que-funcionaram">Contornos</a> •
   <a href="#scripts-auxiliares">Scripts</a> •
@@ -95,7 +96,8 @@ minhaLge/
 │   ├── marcelocoi-home.svg      # Wallpaper editável para o Glasshouse Home
 │   └── screenshots/             # Evidências reais sanitizadas (sem EXIF/GPS)
 ├── docs/
-│   └── DIAGNOSTICO.md           # Diagnóstico detalhado e histórico técnico da instalação
+│   ├── AMAZOFF.md                # Instalação independente do AmazOff
+│   └── DIAGNOSTICO.md            # Diagnóstico detalhado e histórico técnico da instalação
 ├── scripts/
 │   ├── serve-manifestbro.sh     # Servidor HTTP local na LAN para o ManifestBro
 │   ├── install-home-chooser.sh  # Instalação do Home Chooser via telnet root
@@ -119,8 +121,13 @@ minhaLge/
 | **Glasshouse** | Painel local, launcher, wallpapers e administração | [rorygallagher2024/glasshouse](https://github.com/rorygallagher2024/glasshouse) |
 | **Home Chooser** | Seleção reversível do aplicativo aberto pelo botão Home | [webosbrew/home-chooser](https://github.com/webosbrew/home-chooser) |
 | **webOS Dev Manager** | Alternativa gráfica para instalar pacotes `.ipk` | [webosbrew/dev-manager](https://github.com/webosbrew/dev-manager) |
+| **AmazOff** | Patcher opcional do aplicativo oficial Amazon Prime Video | [azoffshowy/AmazOff](https://github.com/azoffshowy/AmazOff) |
 | **webos10-homescreen-customization** | Referência de personalização do Home no webOS 10 | [mareklarek/webos10-homescreen-customization](https://github.com/mareklarek/webos10-homescreen-customization) |
 | **Glasshouse Implementation** | Notas de arquitetura e implementação | [rorygallagher2024.github.io/glasshouse](https://rorygallagher2024.github.io/glasshouse/IMPLEMENTATION/) |
+
+## Instalação independente do AmazOff
+
+Quer instalar somente o AmazOff? Siga diretamente o guia [docs/AMAZOFF.md](docs/AMAZOFF.md). Ele começa pelos pré-requisitos de root/Homebrew Channel, oferece instalação pelo Homebrew Channel ou por IPK oficial, validação e reversão, sem exigir Glasshouse, Home Chooser ou o overlay do Home.
 
 ## Pré-requisitos
 
@@ -315,6 +322,8 @@ O instalador foi ajustado para usar `/media/internal/downloads` como área de tr
 | [`scripts/install-home-chooser.sh`](scripts/install-home-chooser.sh) | `TV_IP`, `HC_VERSION` (`0.3.0`) | Baixa a release oficial do Home Chooser em `/media/internal/downloads`, instala via `luna-send` e limpa o `.ipk` | Sim |
 | [`scripts/verify-tv.sh`](scripts/verify-tv.sh) | `TV_IP` | Valida conectividade (`ping`), acesso root/Homebrew (`nc :23`) e resposta HTTP do Glasshouse (`:8080`) | Não |
 | [`scripts/apply-home-overlay.sh`](scripts/apply-home-overlay.sh) | `TV_IP`, `HOME_GREETING` | Aplica (ou reverte com `--revert`) o overlay persistente de `i18n` no Home Flutter oficial | Sim |
+
+O AmazOff não possui script de download neste repositório: use o [guia independente](docs/AMAZOFF.md) e baixe o IPK somente das fontes oficiais indicadas nele.
 
 ## Verificação pós-instalação
 

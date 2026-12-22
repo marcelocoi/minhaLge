@@ -8,6 +8,7 @@ O formato segue as diretrizes de [Keep a Changelog](https://keepachangelog.com/p
 
 ### Added
 
+- Standalone AmazOff installation guides in Portuguese and English, covering prerequisites, Homebrew/IPK installation, validation, compatibility, and rollback.
 - Banner vetorial principal em `assets/banner.svg` e badges de status/licença no `README.md`.
 - Evidências reais sanitizadas (sem EXIF/GPS e com OTA ID ocultado) em `assets/screenshots/manifestbro-root.jpg` e `assets/screenshots/update-blocker.jpg`.
 - Diagrama de fluxo técnico em Mermaid e tabelas de ferramentas, scripts e diagnóstico.

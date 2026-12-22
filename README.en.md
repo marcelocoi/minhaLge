@@ -23,6 +23,7 @@
   <a href="#real-evidence">Evidence</a> •
   <a href="#technical-flow">Technical Flow</a> •
   <a href="#tools-and-references">Tools</a> •
+  <a href="#standalone-amazoff-installation">AmazOff</a> •
   <a href="#reproducible-procedure">Procedure</a> •
   <a href="#workarounds-and-why-they-worked">Workarounds</a> •
   <a href="#helper-scripts">Scripts</a> •
@@ -94,8 +95,13 @@ flowchart LR
 | **Glasshouse** | Local dashboard, launcher, wallpapers, and management | [rorygallagher2024/glasshouse](https://github.com/rorygallagher2024/glasshouse) |
 | **Home Chooser** | Reversible selection of the app launched by the Home button | [webosbrew/home-chooser](https://github.com/webosbrew/home-chooser) |
 | **webOS Dev Manager** | GUI alternative for installing `.ipk` packages | [webosbrew/dev-manager](https://github.com/webosbrew/dev-manager) |
+| **AmazOff** | Optional patcher for the stock Amazon Prime Video app | [azoffshowy/AmazOff](https://github.com/azoffshowy/AmazOff) |
 | **webos10-homescreen-customization** | Reference for webOS 10 homescreen customization | [mareklarek/webos10-homescreen-customization](https://github.com/mareklarek/webos10-homescreen-customization) |
 | **Glasshouse Implementation** | Architecture and implementation notes | [rorygallagher2024.github.io/glasshouse](https://rorygallagher2024.github.io/glasshouse/IMPLEMENTATION/) |
+
+## Standalone AmazOff installation
+
+Want to install only AmazOff? Go directly to [docs/AMAZOFF.en.md](docs/AMAZOFF.en.md). It starts with root/Homebrew requirements and covers Homebrew Channel or official IPK installation, validation, and rollback without requiring Glasshouse, Home Chooser, or the Home overlay.
 
 ## Prerequisites
 
@@ -219,6 +225,8 @@ Mounting only `pt.json` or `pt_PT.json` directly is unreliable because `i18n` is
 | [`scripts/install-home-chooser.sh`](scripts/install-home-chooser.sh) | `TV_IP`, `HC_VERSION` (`0.3.0`) | Downloads official Home Chooser IPK to `/media/internal/downloads`, installs via `luna-send`, and cleans up | Yes |
 | [`scripts/verify-tv.sh`](scripts/verify-tv.sh) | `TV_IP` | Checks connectivity (`ping`), root/Homebrew (`nc :23`), and Glasshouse HTTP (`:8080`) | No |
 | [`scripts/apply-home-overlay.sh`](scripts/apply-home-overlay.sh) | `TV_IP`, `HOME_GREETING` | Applies (or reverts with `--revert`) the persistent `i18n` overlay on the stock Flutter Home | Yes |
+
+This repository intentionally has no AmazOff download script: use the [standalone guide](docs/AMAZOFF.en.md) and download the IPK only from the official sources listed there.
 
 ## Reversion
 
