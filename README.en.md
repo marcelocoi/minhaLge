@@ -1,6 +1,6 @@
 <div align="center">
 
-![minhaLge — Sanitized guide for LG webOS](assets/banner.svg)
+![minhaLge — Sanitized guide for LG webOS](assets/banner.en.svg)
 
 <p>
   <a href="https://github.com/marcelocoi/minhaLge/actions/workflows/ci.yml">
@@ -63,6 +63,11 @@ Screenshots from the actual TV setup after visual sanitization and complete EXIF
 | :---: | :---: |
 | ![Official LG Home screen with customized greeting text](assets/screenshots/novo-texto-home.jpg) | ![Custom screensaver applied after root](assets/screenshots/screensaver-custom.jpg) |
 | *Persistent `i18n` overlay keeping the official LG interface.* | *Complementary visual customization with a custom screensaver.* |
+
+| AmazOff running |
+| :---: |
+| ![AmazOff with service running and Autostart configured](assets/screenshots/amazoff.jpg) |
+| *AmazOff Patcher with its service running and rollback options visible.* |
 
 <details>
 <summary>Preview editable wallpaper included in this repository (<code>assets/marcelocoi-home.svg</code>)</summary>

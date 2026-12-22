@@ -63,6 +63,11 @@ Capturas da instalação real na TV após sanitização visual e remoção compl
 | ![Tela inicial oficial da LG com texto personalizado](assets/screenshots/novo-texto-home.jpg) | ![Screensaver diferente aplicado após o root](assets/screenshots/screensaver-custom.jpg) |
 | *Overlay persistente de `i18n` mantendo a interface oficial da LG.* | *Personalização visual complementar com screensaver.* |
 
+| AmazOff em execução |
+| :---: |
+| ![AmazOff com serviço em execução e Autostart configurado](assets/screenshots/amazoff.jpg) |
+| *AmazOff Patcher com o serviço em execução e opções de reversão visíveis.* |
+
 <details>
 <summary>Visualizar wallpaper editável incluído no repositório (<code>assets/marcelocoi-home.svg</code>)</summary>
 <br>
