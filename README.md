@@ -68,6 +68,10 @@ Capturas da instalação real na TV após sanitização visual e remoção compl
 | ![AmazOff com serviço em execução e Autostart configurado](assets/screenshots/amazoff.jpg) |
 | *AmazOff Patcher com o serviço em execução e opções de reversão visíveis.* |
 
+| Evidência real |
+| :---: |
+| ![Evidência real](assets/screenshots/IMG_0506.jpg) |
+
 <details>
 <summary>Visualizar wallpaper editável incluído no repositório (<code>assets/marcelocoi-home.svg</code>)</summary>
 <br>
