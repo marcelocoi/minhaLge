@@ -248,3 +248,6 @@ This repository intentionally has no AmazOff download script: use the [standalon
 ## License
 
 Distributed under the **MIT** License — see [LICENSE](LICENSE).
+
+## Author
+Maintained by **[COI Engenharia](https://coiengenharia.com.br)** • Instagram: [@eng.marcelocoi](https://www.instagram.com/eng.marcelocoi/)
