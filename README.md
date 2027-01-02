@@ -384,3 +384,6 @@ Consulte [SECURITY.md](SECURITY.md) para detalhes adicionais.
 Contribuições, relatos sanitizados de compatibilidade e melhorias na documentação são bem-vindos! Leia [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) e o histórico em [CHANGELOG.md](CHANGELOG.md).
 
 Este projeto é distribuído sob a licença **MIT** — veja [LICENSE](LICENSE). As ferramentas externas citadas permanecem sob as licenças de seus respectivos autores.
+
+## Autor
+Mantido por **[COI Engenharia](https://coiengenharia.com.br)** • Instagram: [@eng.marcelocoi](https://www.instagram.com/eng.marcelocoi/)
